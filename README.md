@@ -2,7 +2,7 @@
 
 Vocabulary games for young English learners (Cambridge Global English 4, Units 3 to 5).
 
-Seven games: flashcards, quiz race, match up, memory cards, rope bridge (spelling), word scramble, and listen and type. Every word has British IPA, a Vietnamese meaning and an example sentence.
+Eight games: flashcards, quiz race, match up, memory cards, rope bridge (spelling), word scramble, listen and type, and word kitchen (cooking). Every word has British IPA, a Vietnamese meaning and an example sentence.
 
 ## Editing words
 

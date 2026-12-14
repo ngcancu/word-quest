@@ -4,14 +4,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Word Quest</title>
-<meta name="claude:search" content="A vocabulary games website for young English learners with seven game modes: flashcards, a quiz race, match up, memory cards, a rope bridge spelling game, word scramble and listen and type. Words show British IPA and Vietnamese meanings, and teachers can edit or add their own word lists. Bright blue and yellow explorer theme with a small explorer mascot, similar to classroom vocabulary game makers.">
+<meta name="claude:search" content="A vocabulary games website for young English learners with eight game modes: flashcards, a quiz race, match up, memory cards, a rope bridge spelling game, word scramble, listen and type, and a word kitchen cooking game. Words show British IPA and Vietnamese meanings, and teachers can edit their own word lists. Pastel yellow, cute sticker style with a round chick mascot studying at a desk.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Nunito:wght@400;700;800&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#1f3fd1,#0d1748);--card:light-dark(#fff,#1a2766);--ink:light-dark(#14183a,#eef1ff);--soft:light-dark(#5a5f80,#aab3e6);--line:light-dark(#dfe3f5,#2c3a85);--sun:#ffd23f;--pink:#ff4f8b;--ok:#1fb36b;--bad:#ef4444;--chip:light-dark(#eef1ff,#24327a)}
+:root{color-scheme:light dark;--bg:light-dark(#fff1a6,#2e2619);--card:light-dark(#fffdf4,#3d3324);--ink:light-dark(#4a3726,#fff3d6);--soft:light-dark(#8a7560,#d9c7a6);--line:light-dark(#f1e3b5,#5a4b35);--sun:#ffd95e;--pink:#ff8fab;--peach:#ffc9a3;--mint:#a8e6c4;--sky:#a9d4ff;--ok:#3fbf7f;--bad:#f06b6b;--chip:light-dark(#fff4c7,#4a3e2c)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:#fff;font:16px/1.55 Nunito,system-ui,sans-serif;overflow-x:clip}
+body{margin:0;background:var(--bg);color:var(--ink);background-image:radial-gradient(light-dark(#fff8cf,#362d1e) 2px,transparent 2.5px);background-size:28px 28px;font:16px/1.55 Nunito,system-ui,sans-serif;overflow-x:clip}
 h1,h2,h3{font-family:"Baloo 2",Nunito,sans-serif;line-height:1.05;margin:0}
 button{font:inherit;cursor:pointer;border:0;border-radius:14px;min-height:44px;padding:8px 16px;font-weight:800}
 button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
@@ -19,39 +19,39 @@ input,textarea,select{font:inherit;font-size:16px}
 .wrap{max-width:1240px;margin:0 auto;padding:0 16px}
 header{padding:18px 0 8px}
 .top{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
-.top h1{font-size:clamp(32px,6vw,52px);color:#fff}
+.top h1{font-size:clamp(32px,6vw,52px);color:var(--ink)}
 .top .sp{flex:1}
-.stars{background:var(--sun);color:#14183a;border-radius:999px;padding:6px 14px;font-weight:800;display:flex;gap:6px;align-items:center}
-.ghost{background:rgba(255,255,255,.14);color:#fff}
-.ghost:hover{background:rgba(255,255,255,.24)}
+.stars{background:var(--card);color:var(--ink);border:3px solid var(--ink);border-radius:999px;padding:6px 14px;font-weight:800;display:flex;gap:6px;align-items:center}
+.ghost{background:var(--card);color:var(--ink);border:3px solid var(--ink)}
+.ghost:hover{background:var(--chip)}
 .sets{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 4px;align-items:center}
 .sets .lbl{font-weight:800;margin-right:4px}
-.chipb{background:rgba(255,255,255,.12);color:#fff;border:2px solid rgba(255,255,255,.35);border-radius:999px;padding:6px 14px}
-.chipb[aria-pressed=true]{background:var(--sun);color:#14183a;border-color:var(--sun)}
+.chipb{background:var(--card);color:var(--ink);border:3px solid var(--line);border-radius:999px;padding:6px 14px}
+.chipb[aria-pressed=true]{background:var(--pink);color:#4a3726;border-color:var(--ink)}
 .note{font-size:14px;opacity:.85}
 .hero{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:20px;align-items:center;padding:8px 0 18px}
 .hero svg{width:100%;height:auto;display:block}
 .hero p{font-size:17px;max-width:34em;margin:10px 0 0}
 .modes{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:14px;padding-bottom:26px}
-.mode{background:var(--card);color:var(--ink);text-align:left;padding:16px;border-radius:20px;display:grid;grid-template-columns:56px minmax(0,1fr);gap:12px;align-items:center;box-shadow:0 6px 0 rgba(0,0,0,.18);transition:transform .12s}
+.mode{background:var(--card);color:var(--ink);text-align:left;padding:16px;border-radius:24px;border:3px solid var(--ink);display:grid;grid-template-columns:56px minmax(0,1fr);gap:12px;align-items:center;box-shadow:0 6px 0 var(--ink);transition:transform .12s}
 .mode:hover{transform:translateY(-3px)}
 .mode b{font-family:"Baloo 2";font-size:21px;display:block;line-height:1.1}
 .mode span{font-weight:400;font-size:14px;color:var(--soft)}
 .mode svg{width:56px;height:56px}
-.stage{background:var(--card);color:var(--ink);border-radius:24px;padding:18px;margin-bottom:26px;min-height:420px;box-shadow:0 8px 0 rgba(0,0,0,.2)}
+.stage{background:var(--card);color:var(--ink);border-radius:28px;padding:18px;margin-bottom:26px;min-height:420px;border:3px solid var(--ink);box-shadow:0 8px 0 var(--ink)}
 .bar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:14px}
 .bar h2{font-size:30px;flex:1}
-.pri{background:var(--bg);color:#fff}
+.pri{background:var(--pink);color:#4a3726;border:3px solid #4a3726}
 .sec{background:var(--chip);color:var(--ink)}
-.yel{background:var(--sun);color:#14183a}
+.yel{background:var(--sun);color:#4a3726;border:3px solid #4a3726}
 .pill{background:var(--chip);border-radius:999px;padding:4px 12px;font-weight:800;font-size:14px}
 .center{text-align:center}
 .flash{perspective:1200px;max-width:560px;margin:10px auto}
 .fc{position:relative;height:300px;transition:transform .5s;transform-style:preserve-3d;cursor:pointer}
 .fc.on{transform:rotateY(180deg)}
 .face{position:absolute;inset:0;backface-visibility:hidden;border-radius:22px;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:20px;text-align:center;gap:8px}
-.front{background:var(--sun);color:#14183a}
-.back{background:var(--bg);color:#fff;transform:rotateY(180deg)}
+.front{background:var(--sun);color:#4a3726;border:3px solid var(--ink)}
+.back{background:var(--pink);color:#4a3726;border:3px solid var(--ink);transform:rotateY(180deg)}
 .face .w{font-family:"Baloo 2";font-size:clamp(34px,7vw,52px);line-height:1}
 .face .ipa{font-size:20px;opacity:.85}
 .face .vi{font-size:26px;font-weight:800}
@@ -67,13 +67,13 @@ header{padding:18px 0 8px}
 .match{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;max-width:760px;margin:0 auto}
 .match .col{display:grid;gap:10px}
 .tile{background:var(--chip);color:var(--ink);padding:12px;font-size:17px;min-height:56px}
-.tile.sel{background:var(--sun);color:#14183a}
+.tile.sel{background:var(--sun);color:#4a3726}
 .tile.done{background:var(--ok);color:#fff;opacity:.5;pointer-events:none}
 .tile.shake{animation:sh .35s}
 @keyframes sh{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
 .mem{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;max-width:760px;margin:0 auto}
-.mc{aspect-ratio:4/3;border-radius:16px;background:var(--bg);color:#fff;font-weight:800;font-size:clamp(13px,2.6vw,18px);padding:6px;display:flex;align-items:center;justify-content:center;text-align:center}
-.mc.up{background:var(--sun);color:#14183a}
+.mc{aspect-ratio:4/3;border-radius:16px;background:var(--sky);color:#4a3726;border:3px solid var(--ink);font-weight:800;font-size:clamp(13px,2.6vw,18px);padding:6px;display:flex;align-items:center;justify-content:center;text-align:center}
+.mc.up{background:var(--sun);color:#4a3726}
 .mc.got{background:var(--ok);color:#fff}
 .mc .qm{font-family:"Baloo 2";font-size:30px;opacity:.6}
 .slots{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin:16px 0}
@@ -100,6 +100,34 @@ header{padding:18px 0 8px}
 .prog{display:flex;gap:4px;justify-content:center;margin:6px 0}
 .prog i{width:14px;height:14px;border-radius:50%;background:var(--chip)}
 .prog i.g{background:var(--ok)}.prog i.b{background:var(--bad)}
+.bob{animation:bob 1.8s ease-in-out infinite;transform-box:fill-box;transform-origin:50% 100%}
+@keyframes bob{50%{transform:translateY(-3px) scaleY(.97)}}
+.wig{animation:wig .5s ease-in-out infinite alternate;transform-box:fill-box;transform-origin:20% 90%}
+@keyframes wig{to{transform:rotate(-14deg) translateX(3px)}}
+.twk{animation:twk 1.4s ease-in-out infinite}.twk2{animation:twk 1.4s .7s ease-in-out infinite}
+@keyframes twk{50%{opacity:.15;transform:scale(.6)}}
+.drop{animation:drop 1.6s ease-in infinite}
+@keyframes drop{0%{transform:translate(0,0);opacity:0}20%{opacity:1}100%{transform:translate(4px,14px);opacity:0}}
+.stir{animation:stir 1s ease-in-out infinite alternate;transform-box:fill-box;transform-origin:50% 100%}
+@keyframes stir{to{transform:rotate(18deg)}}
+.bub{animation:bub 1.6s ease-in infinite}
+@keyframes bub{0%{transform:translateY(0);opacity:.9}100%{transform:translateY(-30px);opacity:0}}
+#heroArt svg{width:100%;height:auto;display:block}
+.kit{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:16px;align-items:center}
+.kit svg{width:100%;height:auto;display:block}
+.ticket{background:#fffdf4;color:#4a3726;border:3px dashed #4a3726;border-radius:18px;padding:14px 16px;transform:rotate(-1.5deg)}
+.ticket h3{font-size:24px;margin-bottom:6px}
+.ticket ol{margin:0;padding-left:22px;font-size:18px;font-weight:700}
+.ticket li.ok{text-decoration:line-through;color:#3fbf7f}
+.jars{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;max-width:760px;margin:16px auto 0}
+.jar{position:relative;border:3px solid #4a3726;border-radius:14px 14px 22px 22px;color:#4a3726;font-size:18px;min-height:74px;padding:18px 8px 10px;box-shadow:0 4px 0 #4a3726}
+.jar::before{content:"";position:absolute;left:18%;right:18%;top:-11px;height:12px;border:3px solid #4a3726;border-radius:8px 8px 3px 3px;background:#fffdf4}
+.jar.used{opacity:.3;pointer-events:none}
+.jar.shake{animation:sh .35s}
+.puff{animation:puff .9s ease-out forwards}
+@keyframes puff{0%{opacity:.9;transform:scale(.4)}100%{opacity:0;transform:scale(1.6) translateY(-20px)}}
+.sticker{width:130px;height:auto;display:block;margin:0 auto}
+@media(max-width:720px){.kit{grid-template-columns:1fr}.jars{grid-template-columns:repeat(2,minmax(0,1fr))}}
 footer{padding:0 0 30px;font-size:14px;opacity:.85}
 .hide{display:none!important}
 @media(max-width:720px){.hero{grid-template-columns:1fr}.hero svg{max-height:220px}.mem{grid-template-columns:repeat(3,minmax(0,1fr))}.opts{grid-template-columns:1fr}}
@@ -111,7 +139,7 @@ footer{padding:0 0 30px;font-size:14px;opacity:.85}
   <div class="top">
     <h1>Word Quest</h1>
     <div class="sp"></div>
-    <div class="stars" title="Stars earned on this device"><svg width="20" height="20" viewBox="0 0 24 24"><path fill="#ff4f8b" d="M12 2l3 7 7 .6-5.3 4.7 1.6 7.2L12 17.8 5.7 21.5l1.6-7.2L2 9.6 9 9z"/></svg><span id="starN">0</span> stars</div>
+    <div class="stars" title="Stars earned on this device"><svg width="20" height="20" viewBox="0 0 24 24"><path fill="#ff8fab" d="M12 2l3 7 7 .6-5.3 4.7 1.6 7.2L12 17.8 5.7 21.5l1.6-7.2L2 9.6 9 9z"/></svg><span id="starN">0</span> stars</div>
     <button class="ghost" id="muteB" aria-pressed="false">Sound on</button>
     <button class="ghost" id="editB">Edit word lists</button>
   </div>
@@ -123,28 +151,10 @@ footer{padding:0 0 30px;font-size:14px;opacity:.85}
   <section id="home">
     <div class="hero">
       <div>
-        <h2 style="font-size:clamp(28px,4.4vw,44px)">Pick a game and play with this week's words.</h2>
+        <h2 style="font-size:clamp(28px,4.4vw,44px)">Little chick is studying hard. Let's play with this week's words!</h2>
         <p>Every word comes with British IPA, a Vietnamese meaning and an example sentence. Tap the word lists above to choose which units to practise. Press the speaker to hear a word.</p>
       </div>
-      <svg viewBox="0 0 520 260" aria-label="An explorer on a path between islands">
-        <ellipse cx="110" cy="210" rx="110" ry="34" fill="#ffd23f"/>
-        <ellipse cx="420" cy="214" rx="100" ry="30" fill="#ffd23f"/>
-        <path d="M110 205 Q100 120 124 70" stroke="#7a4a1d" stroke-width="10" fill="none" stroke-linecap="round"/>
-        <g fill="#1fb36b"><path d="M124 70q-50-20-80 10 40-6 80-10z"/><path d="M124 70q40-40 90-20-50 4-90 20z"/><path d="M124 70q-10-50 30-66-20 30-30 66z"/><path d="M124 70q-60 10-70 60 30-40 70-60z"/></g>
-        <path d="M200 200 Q260 240 320 200" stroke="#fff" stroke-width="4" stroke-dasharray="10 10" fill="none"/>
-        <g transform="translate(395 150)"><rect x="0" y="20" width="60" height="40" rx="6" fill="#b5651d"/><path d="M0 26q30-34 60 0z" fill="#8a4a12"/><rect x="25" y="28" width="10" height="12" rx="2" fill="#ffd23f"/><circle cx="12" cy="12" r="4" fill="#fff"/><circle cx="50" cy="6" r="3" fill="#fff"/></g>
-        <g transform="translate(240 92)">
-          <ellipse cx="30" cy="104" rx="26" ry="6" fill="rgba(0,0,0,.2)"/>
-          <rect x="10" y="52" width="40" height="44" rx="18" fill="#ff4f8b"/>
-          <circle cx="30" cy="38" r="24" fill="#ffcf9e"/>
-          <circle cx="22" cy="38" r="3.5" fill="#14183a"/><circle cx="38" cy="38" r="3.5" fill="#14183a"/>
-          <path d="M22 48q8 7 16 0" stroke="#14183a" stroke-width="3" fill="none" stroke-linecap="round"/>
-          <ellipse cx="30" cy="20" rx="34" ry="7" fill="#c9a35a"/><path d="M12 20q2-22 18-22t18 22z" fill="#e0bb6c"/><rect x="12" y="14" width="36" height="5" fill="#7a4a1d"/>
-          <rect x="44" y="58" width="6" height="26" rx="3" fill="#ffcf9e" transform="rotate(-30 47 60)"/>
-          <circle cx="66" cy="44" r="9" fill="none" stroke="#fff" stroke-width="4"/><path d="M59 51l-8 8" stroke="#fff" stroke-width="5" stroke-linecap="round"/>
-        </g>
-        <g fill="#fff" font-family="Baloo 2, sans-serif" font-size="20" font-weight="800"><text x="20" y="40">hatch</text><text x="350" y="60">discover</text><text x="420" y="110">cog</text><text x="210" y="40">dilemma</text></g>
-      </svg>
+      <div id="heroArt"></div>
     </div>
     <div class="modes" id="modes"></div>
   </section>
@@ -248,6 +258,37 @@ describe | /dɪˈskraɪb/ | miêu tả | Describe your superhero to your friend.
 mask | /mɑːsk/ | mặt nạ | The superhero wears a black mask.
 cape | /keɪp/ | áo choàng | His red cape flies in the wind.`}];
 
+/* original mascot: a round little chick */
+const O='#4a3726';
+function chick(x,y,sc,top,front){return `<g transform="translate(${x} ${y}) scale(${sc})"><g class="bob">
+<path d="M-7 -33q2-14 9-4q3-12 9 1" fill="none" stroke="${O}" stroke-width="3.5" stroke-linecap="round"/>
+<path d="M-38 6q-12 8-6 18q6-2 10-10z" fill="#ffe680" stroke="${O}" stroke-width="3" stroke-linejoin="round"/>
+<path d="M38 6q12 8 6 18q-6-2-10-10z" fill="#ffe680" stroke="${O}" stroke-width="3" stroke-linejoin="round"/>
+<ellipse cx="0" cy="2" rx="40" ry="36" fill="#ffe680" stroke="${O}" stroke-width="3.5"/>
+<path d="M-12 36v6M12 36v6" stroke="#ffa14d" stroke-width="4" stroke-linecap="round"/>
+<ellipse cx="-14" cy="-4" rx="4.5" ry="6" fill="${O}"/><circle cx="-12.6" cy="-6.5" r="1.8" fill="#fff"/>
+<ellipse cx="14" cy="-4" rx="4.5" ry="6" fill="${O}"/><circle cx="15.4" cy="-6.5" r="1.8" fill="#fff"/>
+<ellipse cx="-25" cy="7" rx="7" ry="4.2" fill="#ffb3c6"/><ellipse cx="25" cy="7" rx="7" ry="4.2" fill="#ffb3c6"/>
+<path d="M-6 4l6 6.5 6-6.5z" fill="#ffa14d" stroke="${O}" stroke-width="2.2" stroke-linejoin="round"/>
+${top||''}</g>${front||''}</g>`}
+const BAND=`<path d="M-38 -16q38-14 76 0" stroke="#ff8fab" stroke-width="8" fill="none" stroke-linecap="round"/><path d="M36 -16l12 -8M36 -15l14 2" stroke="#ff8fab" stroke-width="5" stroke-linecap="round"/><circle cx="0" cy="-22" r="5" fill="#fff" stroke="#ff8fab" stroke-width="3"/>`;
+const HAT=`<g transform="translate(0 -30)"><rect x="-18" y="-4" width="36" height="12" rx="3" fill="#fff" stroke="${O}" stroke-width="3"/><path d="M-18 -2q-14-4-8-16q6-10 14-4q4-12 12-4q8-8 14 4q8 6-2 20z" fill="#fff" stroke="${O}" stroke-width="3" stroke-linejoin="round"/></g>`;
+const CHEER=`<path d="M-38 0q-18-10-14-26" stroke="${O}" stroke-width="3" fill="#ffe680"/><path d="M38 0q18-10 14-26" stroke="${O}" stroke-width="3" fill="#ffe680"/>`;
+function spark(x,y,c,k){return `<path class="${k}" style="transform-box:fill-box;transform-origin:center" d="M${x} ${y-9}l2.5 6.5 6.5 2.5-6.5 2.5-2.5 6.5-2.5-6.5-6.5-2.5 6.5-2.5z" fill="${c}"/>`}
+function heroArt(){return `<svg viewBox="0 0 520 280" role="img" aria-label="A little chick studying hard at a desk">
+<circle cx="260" cy="150" r="118" fill="#fffdf4" stroke="${O}" stroke-width="3" stroke-dasharray="2 10" stroke-linecap="round"/>
+${chick(260,128,1.35,BAND)}
+<g transform="translate(326 92)"><path class="drop" d="M0 0q6 8 0 12q-6-4 0-12z" fill="#a9d4ff" stroke="${O}" stroke-width="2"/></g>
+<rect x="120" y="182" width="280" height="22" rx="10" fill="#ffc9a3" stroke="${O}" stroke-width="3"/>
+<rect x="150" y="204" width="14" height="56" rx="6" fill="#ffc9a3" stroke="${O}" stroke-width="3"/><rect x="356" y="204" width="14" height="56" rx="6" fill="#ffc9a3" stroke="${O}" stroke-width="3"/>
+<g transform="translate(196 150)"><path d="M0 34l64 -6 64 6v-30l-64 -6 -64 6z" fill="#fff" stroke="${O}" stroke-width="3" stroke-linejoin="round"/><path d="M64 0v28" stroke="${O}" stroke-width="2"/><path d="M12 12h40M12 20h30M76 12h40M76 20h34" stroke="#d9c7a6" stroke-width="3" stroke-linecap="round"/></g>
+<g class="wig"><g transform="translate(300 128) rotate(35)"><rect x="0" y="0" width="10" height="50" rx="3" fill="#a9d4ff" stroke="${O}" stroke-width="3"/><path d="M0 50l5 12 5-12z" fill="#ffe0b8" stroke="${O}" stroke-width="2.5" stroke-linejoin="round"/><rect x="0" y="-8" width="10" height="9" rx="3" fill="#ff8fab" stroke="${O}" stroke-width="3"/></g></g>
+<g transform="translate(80 150)"><rect x="0" y="12" width="70" height="16" rx="4" fill="#a8e6c4" stroke="${O}" stroke-width="3"/><rect x="6" y="-4" width="62" height="16" rx="4" fill="#ff8fab" stroke="${O}" stroke-width="3"/><rect x="2" y="-20" width="58" height="16" rx="4" fill="#a9d4ff" stroke="${O}" stroke-width="3"/></g>
+<g transform="translate(398 140)"><rect x="0" y="0" width="34" height="42" rx="8" fill="#fff" stroke="${O}" stroke-width="3"/><path d="M34 10q14 2 0 22" fill="none" stroke="${O}" stroke-width="3"/><path class="bub" d="M10 -6q-4-8 2-14" stroke="#d9c7a6" stroke-width="3" fill="none" stroke-linecap="round"/><path class="bub" style="animation-delay:.8s" d="M22 -6q-4-8 2-14" stroke="#d9c7a6" stroke-width="3" fill="none" stroke-linecap="round"/></g>
+${spark(150,60,'#ff8fab','twk')}${spark(380,50,'#ffd95e','twk2')}${spark(420,110,'#a9d4ff','twk')}${spark(110,110,'#a8e6c4','twk2')}
+<g transform="translate(340 22)"><rect x="0" y="0" width="150" height="40" rx="20" fill="#fff" stroke="${O}" stroke-width="3"/><path d="M30 38l-8 14 20-12" fill="#fff" stroke="${O}" stroke-width="3" stroke-linejoin="round"/><text x="75" y="27" text-anchor="middle" font-family="Baloo 2,sans-serif" font-weight="800" font-size="19" fill="${O}">study hard!</text></g>
+</svg>`}
+const sticker=()=>`<svg class="sticker" viewBox="-70 -70 140 125" aria-hidden="true">${spark(-52,-40,'#ff8fab','twk')}${spark(54,-46,'#a9d4ff','twk2')}${chick(0,0,1,'',CHEER)}</svg>`;
 const $=s=>document.querySelector(s);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
@@ -284,13 +325,14 @@ function renderSets(){
 $('#sets').onclick=e=>{const b=e.target.closest('[data-set]');if(!b)return;const id=b.dataset.set;active=active.includes(id)?active.filter(x=>x!==id):[...active,id];store.set('wq-active-v1',active);renderSets()};
 
 const ICON={
-flash:'<svg viewBox="0 0 56 56"><rect x="6" y="12" width="36" height="28" rx="6" fill="#ffd23f"/><rect x="14" y="18" width="36" height="28" rx="6" fill="#1f3fd1"/><path d="M24 32h16M24 38h10" stroke="#fff" stroke-width="3" stroke-linecap="round"/></svg>',
-quiz:'<svg viewBox="0 0 56 56"><circle cx="28" cy="28" r="22" fill="#ff4f8b"/><path d="M22 22a6 6 0 1 1 9 5c-2 1-3 2-3 5" stroke="#fff" stroke-width="4" fill="none" stroke-linecap="round"/><circle cx="28" cy="40" r="2.6" fill="#fff"/></svg>',
-match:'<svg viewBox="0 0 56 56"><rect x="4" y="10" width="20" height="12" rx="4" fill="#1f3fd1"/><rect x="32" y="34" width="20" height="12" rx="4" fill="#ffd23f"/><path d="M24 16q14 0 8 24" stroke="#ff4f8b" stroke-width="4" fill="none" stroke-linecap="round"/></svg>',
-mem:'<svg viewBox="0 0 56 56"><rect x="6" y="6" width="20" height="20" rx="5" fill="#1f3fd1"/><rect x="30" y="6" width="20" height="20" rx="5" fill="#ffd23f"/><rect x="6" y="30" width="20" height="20" rx="5" fill="#ffd23f"/><rect x="30" y="30" width="20" height="20" rx="5" fill="#1f3fd1"/><text x="40" y="45" font-size="14" fill="#fff" text-anchor="middle" font-weight="800">?</text></svg>',
-bridge:'<svg viewBox="0 0 56 56"><path d="M2 30h10v22H2zM44 30h10v22H44z" fill="#7a4a1d"/><path d="M12 26q16 14 32 0" stroke="#c9a35a" stroke-width="2" fill="none"/><g fill="#e0bb6c"><rect x="14" y="30" width="5" height="8"/><rect x="21" y="33" width="5" height="8"/><rect x="30" y="33" width="5" height="8"/></g><circle cx="7" cy="20" r="5" fill="#ff4f8b"/></svg>',
-scr:'<svg viewBox="0 0 56 56"><rect x="4" y="18" width="14" height="18" rx="4" fill="#ffd23f"/><rect x="21" y="12" width="14" height="18" rx="4" fill="#ff4f8b" transform="rotate(10 28 21)"/><rect x="38" y="20" width="14" height="18" rx="4" fill="#1f3fd1"/><path d="M10 44q18 10 36 0" stroke="#1fb36b" stroke-width="3" fill="none"/></svg>',
-listen:'<svg viewBox="0 0 56 56"><path d="M10 22h8l12-10v32L18 34h-8z" fill="#1f3fd1"/><path d="M36 20q6 8 0 16M42 14q12 14 0 28" stroke="#ff4f8b" stroke-width="4" fill="none" stroke-linecap="round"/></svg>'};
+flash:'<svg viewBox="0 0 56 56"><rect x="6" y="12" width="36" height="28" rx="6" fill="#ffd95e"/><rect x="14" y="18" width="36" height="28" rx="6" fill="#a9d4ff"/><path d="M24 32h16M24 38h10" stroke="#fff" stroke-width="3" stroke-linecap="round"/></svg>',
+quiz:'<svg viewBox="0 0 56 56"><circle cx="28" cy="28" r="22" fill="#ff8fab"/><path d="M22 22a6 6 0 1 1 9 5c-2 1-3 2-3 5" stroke="#fff" stroke-width="4" fill="none" stroke-linecap="round"/><circle cx="28" cy="40" r="2.6" fill="#fff"/></svg>',
+match:'<svg viewBox="0 0 56 56"><rect x="4" y="10" width="20" height="12" rx="4" fill="#a9d4ff"/><rect x="32" y="34" width="20" height="12" rx="4" fill="#ffd95e"/><path d="M24 16q14 0 8 24" stroke="#ff8fab" stroke-width="4" fill="none" stroke-linecap="round"/></svg>',
+mem:'<svg viewBox="0 0 56 56"><rect x="6" y="6" width="20" height="20" rx="5" fill="#a9d4ff"/><rect x="30" y="6" width="20" height="20" rx="5" fill="#ffd95e"/><rect x="6" y="30" width="20" height="20" rx="5" fill="#ffd95e"/><rect x="30" y="30" width="20" height="20" rx="5" fill="#a9d4ff"/><text x="40" y="45" font-size="14" fill="#fff" text-anchor="middle" font-weight="800">?</text></svg>',
+bridge:'<svg viewBox="0 0 56 56"><path d="M2 30h10v22H2zM44 30h10v22H44z" fill="#7a4a1d"/><path d="M12 26q16 14 32 0" stroke="#c9a35a" stroke-width="2" fill="none"/><g fill="#e0bb6c"><rect x="14" y="30" width="5" height="8"/><rect x="21" y="33" width="5" height="8"/><rect x="30" y="33" width="5" height="8"/></g><circle cx="7" cy="20" r="5" fill="#ff8fab"/></svg>',
+scr:'<svg viewBox="0 0 56 56"><rect x="4" y="18" width="14" height="18" rx="4" fill="#ffd95e"/><rect x="21" y="12" width="14" height="18" rx="4" fill="#ff8fab" transform="rotate(10 28 21)"/><rect x="38" y="20" width="14" height="18" rx="4" fill="#a9d4ff"/><path d="M10 44q18 10 36 0" stroke="#7ccf9f" stroke-width="3" fill="none"/></svg>',
+kitchen:'<svg viewBox="0 0 56 56"><path d="M8 26h40v12a12 12 0 0 1-12 12H20A12 12 0 0 1 8 38z" fill="#ffc9a3" stroke="#4a3726" stroke-width="3"/><path d="M4 26h48" stroke="#4a3726" stroke-width="3" stroke-linecap="round"/><circle cx="20" cy="18" r="4" fill="#a8e6c4"/><circle cx="30" cy="14" r="5" fill="#ff8fab"/><circle cx="38" cy="20" r="3" fill="#ffd95e"/></svg>',
+listen:'<svg viewBox="0 0 56 56"><path d="M10 22h8l12-10v32L18 34h-8z" fill="#a9d4ff"/><path d="M36 20q6 8 0 16M42 14q12 14 0 28" stroke="#ff8fab" stroke-width="4" fill="none" stroke-linecap="round"/></svg>'};
 const MODES=[
 ['flash','Flashcards','Flip, hear and learn each word'],
 ['quiz','Quiz race','10 quick questions against the clock'],
@@ -298,7 +340,8 @@ const MODES=[
 ['mem','Memory cards','Find the pairs hiding under the cards'],
 ['bridge','Rope bridge','Spell the word before the planks fall'],
 ['scr','Word scramble','Put the letters back in order'],
-['listen','Listen and type','Hear a word, then spell it']];
+['listen','Listen and type','Hear a word, then spell it'],
+['kitchen','Word kitchen','Cook orders by picking the right word jars']];
 $('#modes').innerHTML=MODES.map(m=>`<button class="mode" data-mode="${m[0]}">${ICON[m[0]]}<div><b>${m[1]}</b><span>${m[2]}</span></div></button>`).join('');
 $('#modes').onclick=e=>{const b=e.target.closest('[data-mode]');if(b)start(b.dataset.mode)};
 
@@ -307,10 +350,10 @@ function show(id){['home','stage','editor'].forEach(x=>$('#'+x).classList.toggle
 function frame(title,extra){return `<div class="bar"><h2>${title}</h2>${extra||''}<button class="sec" data-home>All games</button></div>`}
 stage.addEventListener('click',e=>{if(e.target.closest('[data-home]'))show('home')});
 function need(n){const p=pool();if(p.length<n){stage.innerHTML=frame('Not enough words')+`<p class="center">This game needs at least ${n} words. Turn on more word lists at the top.</p>`;show('stage');return null}return p}
-function endScreen(title,big,msg,mode,earned){addStars(earned);beep(true);stage.innerHTML=frame(title)+`<div class="end"><div class="big">${big}</div><p style="font-size:20px">${msg}</p><p>+${earned} stars</p><div class="row"><button class="pri" id="again">Play again</button><button class="sec" data-home>Choose another game</button></div></div>`;$('#again').onclick=()=>start(mode)}
+function endScreen(title,big,msg,mode,earned){addStars(earned);beep(true);stage.innerHTML=frame(title)+`<div class="end">${sticker()}<div class="big">${big}</div><p style="font-size:20px">${msg}</p><p>+${earned} stars</p><div class="row"><button class="pri" id="again">Play again</button><button class="sec" data-home>Choose another game</button></div></div>`;$('#again').onclick=()=>start(mode)}
 const letters=w=>w.toLowerCase().replace(/[^a-z]/g,'');
 
-function start(m){clearT();show('stage');location.hash=m;({flash,quiz,match,mem,bridge,scr,listen})[m]()}
+function start(m){clearT();show('stage');location.hash=m;({flash,quiz,match,mem,bridge,scr,listen,kitchen})[m]()}
 
 /* 1 flashcards */
 function flash(){const p=need(1);if(!p)return;let deck=shuf(p),i=0,viFirst=false;
@@ -372,7 +415,7 @@ function mem(){const p=need(4);if(!p)return;const n=Math.min(8,p.length);const s
 
 /* 5 rope bridge */
 function bridgeSvg(){let pl='';for(let k=0;k<6;k++)pl+=`<rect class="plank" id="pl${k}" x="${150+k*38}" y="${118+Math.round(Math.sin((k+.5)/6*Math.PI)*16)}" width="30" height="12" rx="3" fill="#e0bb6c" stroke="#7a4a1d" stroke-width="2"/>`;
-  return `<svg viewBox="0 0 520 220" aria-hidden="true"><rect x="0" y="180" width="520" height="40" fill="#1f3fd1" opacity=".35"/><path d="M0 120h148v100H0zM372 120h148v100H372z" fill="#7a4a1d"/><path d="M0 120h148M372 120h148" stroke="#1fb36b" stroke-width="10"/><path d="M148 112q112 40 224 0" stroke="#c9a35a" stroke-width="3" fill="none"/><path d="M148 92q112 40 224 0" stroke="#c9a35a" stroke-width="3" fill="none"/>${pl}<g id="pip" transform="translate(70 62)" style="transition:transform 1.6s ease-in-out"><ellipse cx="20" cy="56" rx="18" ry="4" fill="rgba(0,0,0,.25)"/><rect x="6" y="28" width="28" height="28" rx="12" fill="#ff4f8b"/><circle cx="20" cy="20" r="16" fill="#ffcf9e"/><circle cx="14" cy="20" r="2.6" fill="#14183a"/><circle cx="26" cy="20" r="2.6" fill="#14183a"/><path d="M15 27q5 4 10 0" stroke="#14183a" stroke-width="2" fill="none"/><ellipse cx="20" cy="7" rx="22" ry="5" fill="#c9a35a"/><path d="M8 7q1-14 12-14t12 14z" fill="#e0bb6c"/></g><g transform="translate(440 84)"><rect x="0" y="12" width="40" height="26" rx="4" fill="#b5651d"/><path d="M0 16q20-22 40 0z" fill="#8a4a12"/><rect x="16" y="18" width="8" height="8" fill="#ffd23f"/></g></svg>`}
+  return `<svg viewBox="0 0 520 220" aria-hidden="true"><rect x="0" y="180" width="520" height="40" fill="#a9d4ff" opacity=".35"/><path d="M0 120h148v100H0zM372 120h148v100H372z" fill="#e8bf8f" stroke="#4a3726" stroke-width="3"/><path d="M0 120h148M372 120h148" stroke="#7ccf9f" stroke-width="10"/><path d="M148 112q112 40 224 0" stroke="#c9a35a" stroke-width="3" fill="none"/><path d="M148 92q112 40 224 0" stroke="#c9a35a" stroke-width="3" fill="none"/>${pl}<g id="pip" transform="translate(80 96)" style="transition:transform 1.6s ease-in-out">${chick(0,0,.55)}</g><g transform="translate(440 84)"><rect x="0" y="12" width="40" height="26" rx="4" fill="#b5651d"/><path d="M0 16q20-22 40 0z" fill="#8a4a12"/><rect x="16" y="18" width="8" height="8" fill="#ffd95e"/></g></svg>`}
 function bridge(){const p=need(1);if(!p)return;const words=shuf(p).slice(0,5);let n=0,won=0;
   function play(){clearT();const o=words[n];const target=o.w.toLowerCase();const need=new Set(letters(o.w));const got=new Set();let wrong=0,over=false;
     stage.innerHTML=frame('Rope bridge',`<span class="pill">Word ${n+1} / ${words.length}</span>`)+`<div class="bridge">${bridgeSvg()}</div><div class="q" style="font-size:24px">${esc(o.vi)}</div><div class="qsub">${o.ipa?'IPA: '+esc(o.ipa)+' · ':''}${letters(o.w).length} letters. A wrong letter drops a plank.</div><div class="slots" id="slots"></div><div class="keys" id="keys">${'abcdefghijklmnopqrstuvwxyz'.split('').map(c=>`<button data-c="${c}">${c}</button>`).join('')}</div><div class="fb" id="fb"></div><div class="row">${spk(o.w)}<button class="sec" id="skip">Skip</button></div>`;
@@ -380,7 +423,7 @@ function bridge(){const p=need(1);if(!p)return;const words=shuf(p).slice(0,5);le
     function guess(c){if(over)return;const b=stage.querySelector(`[data-c="${c}"]`);if(!b||b.disabled)return;b.disabled=true;
       if(need.has(c)){got.add(c);b.classList.add('hit');beep(true);slots();if([...need].every(x=>got.has(x)))finish(true)}
       else{const pl=$('#pl'+wrong);if(pl)pl.classList.add('fall');wrong++;beep(false);if(wrong>=6)finish(false)}}
-    function finish(ok){over=true;slots();say(o.w);if(ok){won++;$('#pip').setAttribute('transform','translate(380 62)')}
+    function finish(ok){over=true;slots();say(o.w);if(ok){won++;$('#pip').setAttribute('transform','translate(420 96)')}
       $('#fb').className='fb '+(ok?'ok':'no');$('#fb').innerHTML=(ok?'You crossed the bridge! ':'Oh no, the bridge broke! The word is ')+'<b>'+esc(o.w)+'</b>'+(o.ex?' · '+esc(o.ex):'');
       $('#skip').textContent=n+1<words.length?'Next word':'See score';$('#skip').onclick=next}
     function next(){n++;n<words.length?play():endScreen('Rope bridge',won+' / '+words.length,'bridges crossed.','bridge',won)}
@@ -394,7 +437,7 @@ function scr(){const p=need(1);if(!p)return;const words=shuf(p).slice(0,8);let n
   function play(){clearT();const o=words[n];const tgt=letters(o.w);let tiles=shuf([...tgt].map((c,i)=>({c,i})));if(tiles.map(t=>t.c).join('')===tgt&&tgt.length>2)tiles=shuf(tiles);let built=[],hint=false;
     function draw(){stage.innerHTML=frame('Word scramble',`<span class="pill">Word ${n+1} / ${words.length}</span><span class="pill">Score ${score}</span>`)+`<div class="q" style="font-size:26px">${esc(o.vi)}</div><div class="qsub">${hint&&o.ipa?'IPA: '+esc(o.ipa):'Tap the letters in the right order.'}</div>
       <div class="slots">${[...tgt].map((_,k)=>`<div class="slot">${built[k]?esc(built[k].c):''}</div>`).join('')}</div>
-      <div class="keys" id="tl">${tiles.map((t,k)=>`<button data-k="${k}" ${built.includes(t)?'disabled':''} style="background:var(--sun);color:#14183a;font-size:22px">${t.c}</button>`).join('')}</div>
+      <div class="keys" id="tl">${tiles.map((t,k)=>`<button data-k="${k}" ${built.includes(t)?'disabled':''} style="background:var(--sun);color:#4a3726;font-size:22px">${t.c}</button>`).join('')}</div>
       <div class="fb" id="fb"></div><div class="row"><button class="sec" id="und">Undo</button><button class="sec" id="hn">Hint</button>${spk(o.w)}<button class="sec" id="sk">Skip</button></div>`;
       $('#tl').onclick=e=>{const b=e.target.closest('[data-k]');if(!b)return;built.push(tiles[+b.dataset.k]);if(built.length===tgt.length)check();else draw()};
       $('#und').onclick=()=>{built.pop();draw()};$('#hn').onclick=()=>{hint=true;draw()};$('#sk').onclick=()=>reveal(false)}
@@ -418,6 +461,35 @@ function listen(){const p=need(1);if(!p)return;const words=shuf(p).slice(0,8);le
       else{tries++;beep(false);$('#fb').className='fb no';if(tries<2){$('#fb').textContent='Close? Listen again and try once more.';say(o.w)}else{$('#fb').innerHTML='The word is <b>'+esc(o.w)+'</b>';$('#ti').disabled=true;$('#nx').textContent='Next';$('#nx').onclick=next}}}}
   play()}
 
+/* 8 word kitchen */
+const DISH=[['Sunny soup','#ffd95e'],['Strawberry pancakes','#ff8fab'],['Rainbow noodles','#a9d4ff'],['Mint rice bowl','#a8e6c4'],['Peach pudding','#ffc9a3']];
+const JARC=['#ffe680','#ffb3c6','#bfe0ff','#c4efd6','#ffd6b8','#e6d4ff'];
+function potSvg(col){return `<svg viewBox="0 0 320 230" aria-hidden="true">
+<rect x="20" y="196" width="280" height="18" rx="9" fill="#d9c7a6" stroke="${O}" stroke-width="3"/>
+<g id="steam">${[110,160,210].map((x,k)=>`<path class="bub" style="animation-delay:${k*.5}s" d="M${x} 96q-8-12 0-22q8-10 0-22" stroke="#d9c7a6" stroke-width="4" fill="none" stroke-linecap="round"/>`).join('')}</g>
+<path d="M60 112h200v50a34 34 0 0 1-34 34H94a34 34 0 0 1-34-34z" fill="#fffdf4" stroke="${O}" stroke-width="3.5"/>
+<path d="M44 112h232" stroke="${O}" stroke-width="5" stroke-linecap="round"/>
+<path d="M42 126h18M260 126h18" stroke="${O}" stroke-width="6" stroke-linecap="round"/>
+<ellipse id="soup" cx="160" cy="114" rx="96" ry="9" fill="${col}" stroke="${O}" stroke-width="2.5"/>
+<g id="bits"></g>
+<g id="puffs"></g>
+${chick(270,70,.62,HAT)}
+<g class="stir"><path d="M214 108l20-74" stroke="#c9a35a" stroke-width="7" stroke-linecap="round"/><ellipse cx="212" cy="112" rx="9" ry="6" fill="#c9a35a" stroke="${O}" stroke-width="2"/></g>
+</svg>`}
+function kitchen(){const p=need(6);if(!p)return;const orders=shuf(DISH).slice(0,5);let n=0,miss=0,total=0;
+  function play(){clearT();const [dish,col]=orders[n];const want=shuf(p).slice(0,3);const extra=shuf(p.filter(x=>!want.includes(x))).slice(0,3);const jars=shuf([...want,...extra]);const done=new Set();let bad=0;
+    stage.innerHTML=frame('Word kitchen',`<span class="pill">Order ${n+1} / ${orders.length}</span><span class="pill" id="ms">Oops: 0</span>`)+`<div class="kit"><div id="pot">${potSvg(col)}</div><div class="ticket"><h3>Order: ${esc(dish)}</h3><p style="margin:0 0 6px">Find the English word jar for each thing on the order.</p><ol>${want.map((o,k)=>`<li id="t${k}">${esc(o.vi)}</li>`).join('')}</ol></div></div>
+      <div class="jars">${jars.map((o,k)=>`<button class="jar" data-k="${k}" style="background:${JARC[k%6]}">${esc(o.w)}</button>`).join('')}</div><div class="fb" id="fb"></div><div class="row" id="srv"></div>`;
+    stage.querySelector('.jars').onclick=e=>{const b=e.target.closest('.jar');if(!b||done.size===3)return;const o=jars[+b.dataset.k];say(o.w);const wi=want.indexOf(o);
+      if(wi>=0){done.add(wi);b.classList.add('used');beep(true);$('#t'+wi).classList.add('ok');
+        const g=document.getElementById('bits');const x=110+Math.random()*100;g.insertAdjacentHTML('beforeend',`<circle cx="${x}" cy="112" r="9" fill="${JARC[+b.dataset.k%6]}" stroke="${O}" stroke-width="2.5"/>`);
+        $('#fb').className='fb ok';$('#fb').textContent=`Yum! ${o.w} = ${o.vi}`;
+        if(done.size===3){total++;$('#fb').textContent=`${dish} is ready!`;$('#srv').innerHTML=`<button class="pri" id="sv">Serve the dish</button>`;$('#sv').onclick=()=>{n++;n<orders.length?play():endScreen('Word kitchen',total+' / '+orders.length,`dishes cooked, with ${miss} oops.`,'kitchen',miss<=2?4:miss<=5?3:2)}}}
+      else{bad++;miss++;$('#ms').textContent='Oops: '+miss;beep(false);b.classList.add('shake');setTimeout(()=>b.classList.remove('shake'),350);
+        document.getElementById('puffs').insertAdjacentHTML('beforeend',`<circle class="puff" style="transform-box:fill-box;transform-origin:center" cx="${120+Math.random()*80}" cy="96" r="18" fill="#b9aa95"/>`);
+        $('#fb').className='fb no';$('#fb').textContent=`Oh no, ${o.w} means ${o.vi}. Not on this order!`}}}
+  play()}
+
 /* editor */
 let edId=null;
 function edLoad(){if(!lists.length)lists=DEF.map(l=>({...l}));if(!lists.find(l=>l.id===edId))edId=lists[0].id;$('#edSel').innerHTML=lists.map(l=>`<option value="${esc(l.id)}" ${l.id===edId?'selected':''}>${esc(l.name)}</option>`).join('');const l=lists.find(l=>l.id===edId);$('#edName').value=l.name;$('#edText').value=l.words;$('#edMsg').textContent=''}
@@ -430,6 +502,7 @@ $('#edDel').onclick=()=>{const b=$('#edDel');if(b.dataset.sure!=='1'){b.dataset.
 $('#edReset').onclick=()=>{const b=$('#edReset');if(b.dataset.sure!=='1'){b.dataset.sure='1';b.textContent='Tap again: your edits will be lost';setTimeout(()=>{b.dataset.sure='';b.textContent='Restore original lists'},3000);return}lists=DEF.map(l=>({...l}));active=DEF.map(l=>l.id);edId=null;b.dataset.sure='';b.textContent='Restore original lists';persist();edLoad();$('#edMsg').className='fb ok';$('#edMsg').textContent='Original lists restored.'};
 $('#edCopy').onclick=async()=>{try{await navigator.clipboard.writeText($('#edText').value);$('#edMsg').className='fb ok';$('#edMsg').textContent='Copied.'}catch(e){$('#edMsg').className='fb no';$('#edMsg').textContent='Copy was blocked. Select the text and copy it yourself.'}};
 
+document.getElementById('heroArt').innerHTML=heroArt();
 renderSets();
 const h=location.hash.slice(1);if(MODES.some(m=>m[0]===h))start(h);
 }
